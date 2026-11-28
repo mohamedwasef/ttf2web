@@ -67,7 +67,18 @@ test('variable family: shared file downloaded once', async () => {
     'cairo-variable-arabic.woff2', 'cairo-variable-latin.woff2',
   ]);
   assert.equal(calls.length, 3); // 1 CSS + 2 fonts
-  assert.equal(faces.length, 4); // still one rule per weight
+  // The two weights collapse into one rule per file, with a weight range.
+  assert.equal(faces.length, 2);
+  assert.deepEqual(faces.map((f) => f.weight), ['400 700', '400 700']);
+  const css = buildGoogleCss(faces, 'swap');
+  assert.equal((css.match(/@font-face/g) || []).length, 2);
+  assert.ok(css.includes('font-weight: 400 700;'));
+});
+
+test('static family keeps one rule per weight (nothing to merge)', async () => {
+  const { impl } = fakeFetch(STATIC_CSS);
+  const { faces } = await fetchGoogleFonts(LINK, { fetchImpl: impl });
+  assert.deepEqual(faces.map((f) => f.weight), ['400', '400', '700', '700']);
 });
 
 test('--subsets keeps only the chosen scripts', async () => {

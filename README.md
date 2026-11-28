@@ -18,6 +18,11 @@ You give it `.ttf` or `.otf` fonts. It gives you back a `webfonts` folder with:
 
 Arabic fonts stay intact: letters connect correctly because nothing is cut out of the font.
 
+It also checks each font and tells you if something needs attention:
+
+- **Licence**: warns when the font is flagged as not allowed for embedding.
+- **Arabic support**: warns when Arabic-Indic digits, tashkeel, Persian/Urdu letters or Latin letters are missing.
+
 ## How to use it
 
 **1. Put your fonts in a folder**, for example `fonts/`.
@@ -68,7 +73,8 @@ npx ttf2web "https://fonts.googleapis.com/css2?family=Cairo:wght@400;700" --subs
 ## Good to know
 
 - **Do I have to convert?** No. Browsers read TTF. Converting only makes the files smaller.
-- **Variable fonts** work. One file covers all weights.
+- **Variable fonts** work. One file covers all weights, and the CSS uses a weight range (e.g. `font-weight: 400 700`) so the weights in between work too.
+- **The checks only warn.** They never block the conversion. The licence warning reads a flag stored in the font, so always confirm with the font's actual licence.
 - **Font licences**: only use fonts you are allowed to put on a website.
 - Needs Node.js 18 or newer.
 
@@ -105,6 +111,8 @@ npx ttf2web "https://fonts.googleapis.com/css2?family=Cairo:wght@400;700"
 الخطوط بتتحمل جوه مشروعك، وموقعك ما بيبقاش معتمد على سيرفرات جوجل.
 
 الخطوط العربية بتفضل سليمة والحروف بتتشبك صح.
+
+والأداة بتنبهك لو الخط مش مسموح استخدامه على الويب، أو لو ناقصه أرقام هندية أو تشكيل أو حروف إنجليزي.
 
 </div>
 

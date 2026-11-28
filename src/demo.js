@@ -41,12 +41,15 @@ export function buildDemo(fonts, css, preload, totals = null) {
         </div>`,
         )
         .join('');
+      const notes = (f.notes || []).length
+        ? `<ul class="notes">${f.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`
+        : '';
       return `
     <article class="face">
       <header>
         <h2>${esc(f.family)} <small>${esc(f.subfamily)}${f.variable ? ' · variable' : ''}</small></h2>
         <code>${esc(f.fileName)}</code>
-      </header>${samples}
+      </header>${samples}${notes}
       ${
         f.sizeBefore
           ? `<div class="size">
@@ -121,6 +124,9 @@ export function buildDemo(fonts, css, preload, totals = null) {
   .size b { color: var(--accent); }
   .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line);
     overflow: hidden; min-width: 60px; }
+  .notes { margin: 0; padding: 12px 18px; border-top: 1px solid var(--line);
+    color: #b45309; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { .notes { color: #fbbf24; } }
   .bar i { display: block; height: 100%; background: var(--accent); }
   pre { margin: 0; background: var(--code); border-radius: 8px; padding: 14px;
     overflow-x: auto; }

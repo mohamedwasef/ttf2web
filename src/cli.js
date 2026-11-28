@@ -173,6 +173,14 @@ export async function run(argv) {
     )}%)`,
   );
   for (const s of skipped) console.log(`  skipped ${s.file}: ${s.reason}`);
+  const flagged = fonts.filter((f) => f.notes.length);
+  if (flagged.length) {
+    console.log('\n  Notes');
+    for (const f of flagged) {
+      console.log(`  ${f.source}`);
+      for (const n of f.notes) console.log(`    - ${n}`);
+    }
+  }
   console.log(`\n  Output: ${outDir}`);
   console.log(`  Link it: <link rel="stylesheet" href="fonts.css">\n`);
 }

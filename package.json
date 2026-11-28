@@ -1,6 +1,6 @@
 {
   "name": "ttf2web",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Convert TTF/OTF fonts to WOFF2 and get ready-to-paste @font-face CSS plus a demo page. Arabic-friendly, zero config.",
   "type": "module",
   "bin": {

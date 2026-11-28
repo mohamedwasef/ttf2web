@@ -142,7 +142,27 @@ export async function fetchGoogleFonts(input, { subsets = null, fetchImpl = fetc
     f.fileName = nameByUrl.get(f.url);
   }
 
-  return { files, faces };
+  return { files, faces: mergeSharedFaces(faces) };
+}
+
+/**
+ * Google lists one rule per weight even when a variable font serves them all
+ * from the same file. Merge those into a single rule with a weight range:
+ * less CSS, and the weights in between start working.
+ */
+export function mergeSharedFaces(faces) {
+  const groups = new Map();
+  for (const f of faces) {
+    const key = [f.family, f.style, f.stretch, f.subset, f.unicodeRange, f.fileName].join('|');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(f);
+  }
+  return [...groups.values()].map((group) => {
+    const single = group.every((f) => /^\d+$/.test(f.weight));
+    if (group.length === 1 || !single) return group[0];
+    const weights = group.map((f) => Number(f.weight));
+    return { ...group[0], weight: `${Math.min(...weights)} ${Math.max(...weights)}` };
+  });
 }
 
 const quote = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;

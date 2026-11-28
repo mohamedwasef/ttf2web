@@ -1,4 +1,5 @@
 import * as fontkit from 'fontkit';
+import { fontNotes } from './checks.js';
 
 const WEIGHT_NAMES = [
   [/\b(thin|hairline)\b/i, 100],
@@ -70,6 +71,9 @@ export function readFont(buffer) {
   slugParts.push(variable && wght ? 'variable' : String(sortWeight));
   if (italic) slugParts.push('italic');
 
+  const has = (cp) => font.hasGlyphForCodePoint(cp);
+  const arabic = has(0x0627) && has(0x0645);
+
   return {
     family,
     subfamily,
@@ -77,7 +81,8 @@ export function readFont(buffer) {
     sortWeight,
     italic,
     variable,
-    arabic: font.hasGlyphForCodePoint(0x0627) && font.hasGlyphForCodePoint(0x0645),
+    arabic,
+    notes: fontNotes({ fsType: font['OS/2']?.fsType, arabic, has }),
     slug: slugParts.join('-'),
   };
 }
