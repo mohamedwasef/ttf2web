@@ -34,5 +34,13 @@
   "scripts": {
     "test": "node --test test/*.test.js"
   },
-  "author": "Mohamed Wasef"
+  "author": "Mohamed Wasef",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohamedwasef/ttf2web.git"
+  },
+  "homepage": "https://github.com/mohamedwasef/ttf2web#readme",
+  "bugs": {
+    "url": "https://github.com/mohamedwasef/ttf2web/issues"
+  }
 }
